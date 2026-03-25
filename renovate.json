@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":preserveSemverRanges", "schedule:weekly"],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchPackageNames": ["@xyflow/svelte", "dagre", "marked", "highlight.js", "vitest"],
+      "automerge": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+html, body {
+  margin: 0; padding: 0; width: 100vw; height: 100vh;
+  overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+  background-color: #0f0f0f; color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.chat-card, .file-card, .modifier-card, input, textarea {
+  -webkit-user-select: text; user-select: text;
+}
