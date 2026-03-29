@@ -1,9 +1,26 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
-    "outDir": "./dist", "strict": true, "esModuleInterop": true,
-    "skipLibCheck": true, "types": ["node", "express"]
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "express"
+    ]
   },
-  "include": ["src/index.ts"],
-  "exclude": ["node_modules", "src/routes", "src/lib", "**/*.svelte", "**/*.test.js"]
+  "include": [
+    "src/index.ts",
+    "src/types/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "src/routes",
+    "src/lib",
+    "**/*.svelte",
+    "**/*.test.js"
+  ]
 }

@@ -1,33 +1,47 @@
-// Main Canvas
-<script>
-  import { Handle, Position } from '@xyflow/svelte';
-  import { marked } from 'marked';
-  import { markedHighlight } from 'marked-highlight';
-  import hljs from 'highlight.js';
-  import 'highlight.js/styles/atom-one-dark.css'; 
+<script lang="ts">
+  import BaseNode from './BaseNode.svelte';
+  import { COLORS, ROLES } from '$lib/constants.js';
+  import type { ChatNodeData } from '$lib/types.js';
 
-  marked.use(markedHighlight({ langPrefix: 'hljs language-', highlight(code, lang) { return (lang && hljs.getLanguage(lang)) ? hljs.highlight(code, { language: lang }).value : hljs.highlightAuto(code).value; } }));
-
-  export let data; 
-  $: parsedContent = marked.parse(data.content || '');
+  export let id: string;
+  export let data: ChatNodeData;
+  export let selected: boolean;
+  export let dragging: boolean;
+  export let draggable: boolean;
+  export let selectable: boolean;
+  export let deletable: boolean;
+  export let type: string;
+  export let zIndex: number;
+  export let isConnectable: boolean;
+  export let positionAbsoluteX: number;
+  export let positionAbsoluteY: number;
+  
+  $: isUser = data.role === ROLES.USER;
+  $: color = isUser ? COLORS.USER : COLORS.ASSISTANT;
+  $: icon = isUser ? '👤' : '🤖';
+  $: title = isUser ? 'User' : (data.agent || 'AI Assistant');
 </script>
 
-<div class="chat-card {data.role}">
-  <Handle type="target" position={Position.Top} />
-  <div class="header">
-    <strong>{data.role === 'user' ? 'You' : (data.agent || 'OpenCode')}</strong>
-    <span class="session-badge">{data.sessionId?.slice(-6)}</span>
+<BaseNode {color} {title} {icon}>
+  <div class="chat-content {isUser ? 'user-text' : 'ai-text'}">
+    {data.content}
   </div>
-  <div class="content markdown-body">{@html parsedContent}</div>
-  <button on:click={() => data.onBranch(data.id, data.sessionId)}>🌿 Branch</button>
-  <Handle type="source" position={Position.Bottom} />
-</div>
+  
+  {#if !isUser && data.onBranch}
+    <button class="branch-btn" on:click={() => data.onBranch?.(data.id, data.sessionId)}>
+      🌿 Branch
+    </button>
+  {/if}
+</BaseNode>
 
 <style>
-  .chat-card { width: 90vw; max-width: 350px; background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 12px; }
-  .user { border-color: #4a90e2; }
-  .assistant { border-color: #50e3c2; }
-  .system { border-color: #888; opacity: 0.8; }
-  :global(.svelte-flow__node.selected .chat-card) { box-shadow: 0 0 0 3px #4a90e2; border-color: #4a90e2 !important; }
-  button { min-height: 44px; width: 100%; margin-top: 10px; background: #333; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  .chat-content { 
+    padding: 4px; font-size: 0.9em; line-height: 1.4; color: #e2e8f0; 
+  }
+  .user-text { font-style: italic; color: #90cdf4; }
+  .branch-btn {
+    margin-top: 8px; width: 100%; background: #2b6cb0; color: white;
+    border: none; padding: 6px; border-radius: 4px; cursor: pointer;
+  }
+  .branch-btn:hover { background: #3182ce; }
 </style>

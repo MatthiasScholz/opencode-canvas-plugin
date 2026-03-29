@@ -1,14 +1,34 @@
 {
-  "name": "opencode-plugin-spatial-canvas",
+  "name": "opencode-spatial-canvas",
   "version": "1.0.0",
   "type": "module",
-  "main": "dist/index.js",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "files": ["dist", "build", "README.md", "LICENSE"],
-  "peerDependencies": { "@opencode-ai/plugin": "^1.0.0" }
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^3.0.0",
+    "@sveltejs/kit": "^2.0.0",
+    "@sveltejs/vite-plugin-svelte": "^3.0.0",
+    "@testing-library/svelte": "^4.0.0",
+    "@types/dagre": "^0.7.52",
+    "@types/express": "^5.0.6",
+    "jsdom": "^24.0.0",
+    "svelte": "^4.2.0",
+    "svelte-check": "^3.6.0",
+    "tslib": "^2.4.1",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "dependencies": {
+    "@xyflow/svelte": "^0.1.0",
+    "dagre": "^0.8.5",
+    "express": "^5.2.1"
+  }
 }
